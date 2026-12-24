@@ -749,7 +749,10 @@ class ListaCompraViewModel(
             if (!contadores.debePedirResena(appVersion)) return
             // Se marca antes y sin esperar al resultado: la API no dice si llegó a
             // mostrarse, y reintentar "porque no salió" es lo que quema la cuota.
-            marcarResenaPedidaUseCase(appVersion, contadores.comprasCompletadas)
+            val marcada = marcarResenaPedidaUseCase(appVersion, contadores.comprasCompletadas)
+            // Si ni se pudo marcar, no se pide: se repetiria en cada compra, que es
+            // justo la repeticion que el comentario de arriba quiere evitar.
+            if (marcada.isFailure) return
             requestAppReview()
         } catch (e: CancellationException) {
             throw e

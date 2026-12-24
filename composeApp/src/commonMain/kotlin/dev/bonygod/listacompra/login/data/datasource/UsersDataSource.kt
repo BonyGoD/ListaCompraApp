@@ -591,7 +591,10 @@ class UsersDataSource(
      * Los usuarios anteriores a estos campos no los tienen: arrancan en cero.
      */
     suspend fun registrarCompraCompletada(): ContadoresResena {
-        val userUID = auth.currentUser?.uid.orEmpty()
+        // Sin uid no se puede escribir: `document("")` lanza NSException en iOS, que
+        // Kotlin/Native no convierte en Exception y por tanto no atrapa ningun catch
+        // de la cadena. Se corta aqui; los contadores por defecto no piden resena.
+        val userUID = auth.currentUser?.uid ?: return ContadoresResena()
         val userDoc = firebase.collection("usuarios").document(userUID).get()
         val compras = userDoc.intOrZero("comprasCompletadas") + 1
         firebase.collection("usuarios").document(userUID).set(
@@ -606,7 +609,7 @@ class UsersDataSource(
     }
 
     suspend fun marcarResenaPedida(version: String, compras: Int) {
-        val userUID = auth.currentUser?.uid.orEmpty()
+        val userUID = auth.currentUser?.uid ?: return
         firebase.collection("usuarios").document(userUID).set(
             data = mapOf(
                 "resenaPedidaVersion" to version,

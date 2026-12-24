@@ -115,7 +115,7 @@ class AppDelegate: NSObject, UIApplicationDelegate {
     // sirve con el mínimo del proyecto (iOS 15). Kotlin solo avisa; la escena se busca aquí.
     private func setupAppReviewBridge() {
         NotificationCenter.default.addObserver(
-            forName: NSNotification.Name("AppReviewRequested"),
+            forName: NSNotification.Name("dev.bonygod.listacompra.AppReviewRequested"),
             object: nil,
             queue: .main
         ) { _ in

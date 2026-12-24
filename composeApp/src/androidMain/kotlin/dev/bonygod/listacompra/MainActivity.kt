@@ -8,6 +8,7 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import dev.bonygod.listacompra.core.navigation.PendingNotificationAction
+import dev.bonygod.listacompra.core.review.desregistrarActivityParaResena
 import dev.bonygod.listacompra.core.review.registrarActivityParaResena
 import dev.gitlive.firebase.Firebase
 import dev.gitlive.firebase.initialize
@@ -46,7 +47,7 @@ class MainActivity : ComponentActivity(), KoinComponent {
     }
 
     override fun onDestroy() {
-        registrarActivityParaResena(null)
+        desregistrarActivityParaResena(this)
         super.onDestroy()
     }
 

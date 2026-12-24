@@ -58,6 +58,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import org.koin.core.context.startKoin
+import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.core.qualifier.named
 import org.koin.dsl.KoinAppDeclaration
@@ -85,7 +86,37 @@ val appModule = module {
 }
 
 val viewModelsModule = module {
-    viewModelOf(::ListaCompraViewModel)
+    // Explicito y no viewModelOf: sus sobrecargas llegan solo a 22 parametros del
+    // constructor y este ViewModel tiene 23. Los get() se resuelven por tipo, asi que
+    // reordenar el constructor no los descoloca, pero anadir una dependencia si exige
+    // anadir su get() aqui. Los demas ViewModel siguen con viewModelOf.
+    viewModel {
+        ListaCompraViewModel(
+            navigator = get(),
+            sharedState = get(),
+            getProductosUseCase = get(),
+            deleteProductoUseCase = get(),
+            deleteAllProductosUseCase = get(),
+            updateProductoUseCase = get(),
+            addProductoUseCase = get(),
+            analyticsService = get(),
+            getUserUseCase = get(),
+            isAnonymousUserUseCase = get(),
+            logoutUseCase = get(),
+            getNotificationsUseCase = get(),
+            shareListaCompraUseCase = get(),
+            deleteAccountUseCase = get(),
+            getListasUseCase = get(),
+            linkAccountWithEmailUseCase = get(),
+            userLoginUseCase = get(),
+            updateNombreUseCase = get(),
+            guardarTokenPushUseCase = get(),
+            crashReporter = get(),
+            preferenciasLocales = get(),
+            registrarCompraCompletadaUseCase = get(),
+            marcarResenaPedidaUseCase = get()
+        )
+    }
     viewModelOf(::AuthViewModel)
     viewModelOf(::MisListasViewModel)
     viewModelOf(::SplashViewModel)
